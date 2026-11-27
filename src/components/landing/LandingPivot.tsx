@@ -1,53 +1,57 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { KineticReveal } from "./MotionPrimitives";
 
 export default function LandingPivot() {
+  const reduced = useReducedMotion();
+
   return (
-    <section className="py-20 bg-[#FAFAFA] relative overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main Signature Card */}
-        <div className="bg-white rounded-3xl sm:rounded-[36px] border border-zinc-200/90 shadow-float p-8 sm:p-14 relative overflow-hidden text-center sm:text-left">
-          
-          {/* Subtle Orange Glow */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-orange-100/40 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+    <section className="py-10 sm:py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <KineticReveal direction="up">
+          <div className="relative rounded-[32px] overflow-hidden min-h-[420px] sm:min-h-[460px] flex items-center shadow-[0_24px_60px_-20px_rgba(11,18,32,0.16)] group">
+            <img
+              src="/photos/merchant-banner.jpg"
+              alt="Commerçante encaissant une vente directe grâce à son lien Oresto"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/10 to-transparent lg:from-transparent"
+            />
 
-          <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 text-[#EA580C] text-xs font-sub font-bold mb-6 border border-orange-200">
-              <i className="fa-solid fa-lightbulb"></i>
-              <span>La vérité sur votre commerce</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-zinc-950 tracking-tight leading-tight mb-6">
-              Une messagerie sert à discuter, <br className="hidden sm:block" />
-              pas à <span className="text-[#FF6B00]">faire tourner un commerce</span>.
-            </h2>
-
-            <div className="space-y-4 text-zinc-600 font-sub text-sm sm:text-base leading-relaxed mb-8">
-              <p>
-                WhatsApp est formidable pour échanger des nouvelles avec vos proches. Mais <strong>ce n'est ni un menu interactif, ni une caisse enregistreuse, ni un gestionnaire de stocks</strong>.
-              </p>
-              <p>
-                Chaque seconde où un client doit attendre que vous soyez disponible pour lui épeler un prix ou lui envoyer une photo, c'est une vente directe qui part chez un concurrent plus rapide.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-4">
-              <Link
-                to="/register"
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#FF6B00] hover:bg-[#EA580C] text-white font-sub font-bold text-sm shadow-braised transition-all flex items-center justify-center gap-2 group"
+            <div className="relative z-10 p-6 sm:p-10 lg:p-14 w-full">
+              <motion.div
+                initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                className="bg-white rounded-[24px] p-7 sm:p-9 shadow-xl max-w-md border border-white/80"
               >
-                <span>Passer au moteur automatisé</span>
-                <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-              </Link>
-              <span className="text-xs font-sub font-semibold text-zinc-500">
-                14 jours d'essai gratuit • Sans engagement
-              </span>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-sub font-bold text-[#FF6B00] mb-3">
+                  <i className="fa-solid fa-link text-[10px]" />
+                  <span>Vitrine prête en 5 minutes</span>
+                </span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B1220] tracking-[-0.02em] leading-[1.15] mb-3.5">
+                  Un seul lien dans ta bio transforme tes visiteurs en clients payants.
+                </h2>
+                <p className="text-sm sm:text-[15px] text-[#4B5563] font-sub leading-relaxed mb-6">
+                  Colle ton lien Oresto sur WhatsApp, Instagram ou TikTok : tes clients consultent tes prix à jour, choisissent leurs options et règlent en Mobile Money sans télécharger d'application.
+                </p>
+                <Link
+                  to="/register"
+                  className="inline-flex items-center gap-2 text-sm font-sub font-bold text-[#FF6B00] hover:text-[#E05A00] transition-colors group/link"
+                >
+                  <span>Créer ma vitrine en ligne</span>
+                  <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover/link:translate-x-1" />
+                </Link>
+              </motion.div>
             </div>
           </div>
-
-        </div>
-
+        </KineticReveal>
       </div>
     </section>
   );

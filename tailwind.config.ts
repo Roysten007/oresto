@@ -14,13 +14,18 @@ export default {
     },
     extend: {
       fontFamily: {
+        display: ["'Bricolage Grotesque'", "'Montserrat'", "sans-serif"],
         heading: ["'Montserrat'", "sans-serif"],
         sub: ["'Outfit'", "sans-serif"],
         body: ["'Outfit'", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
         montserrat: ["'Montserrat'", "sans-serif"],
         outfit: ["'Outfit'", "sans-serif"],
       },
       colors: {
+        porcelain: "#FBF9F6",
+        obsidian: "#0C0B0A",
+        warmborder: "#E8E4DE",
         braised: {
           DEFAULT: "#FF6B00",
           dark: "#EA580C",

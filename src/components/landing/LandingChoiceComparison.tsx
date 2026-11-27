@@ -1,84 +1,78 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { KineticReveal, Tilt3DCard } from "./MotionPrimitives";
 
 export function LandingChoiceComparison() {
   return (
-    <section className="py-20 bg-[#FAFAFA] relative border-t border-zinc-200">
+    <section className="py-20 bg-[#FBF9F6] border-t border-[#E8E4DE]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Contrast Comparison Header */}
-        <div className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-zinc-950 tracking-tight leading-tight">
-            Deux manières de gérer votre commerce aujourd'hui
+        <KineticReveal direction="up" className="text-center mb-12">
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#141210] tracking-tight">
+            Deux façons de gérer votre commerce dès demain
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-zinc-600 font-sub font-medium max-w-xl mx-auto">
-            Laquelle choisissez-vous pour les prochains mois ?
+          <p className="mt-3 text-sm sm:text-base text-[#5C5751] font-sub">
+            Comparez le quotidien sans outil face au fonctionnement automatisé avec Oresto.
           </p>
-        </div>
+        </KineticReveal>
 
-        {/* Dual Choice Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          
-          {/* Option 1: Statu Quo */}
-          <div className="p-8 rounded-3xl bg-white border border-zinc-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-zinc-500 font-sub font-bold text-xs mb-5">
-                <i className="fa-solid fa-circle-xmark text-red-500 text-sm"></i>
-                Option 1 : Le statu quo épuisant
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <KineticReveal direction="left">
+            <div className="h-full p-7 rounded-3xl bg-white border border-[#E8E4DE] flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-mono-data uppercase text-[#5C5751] mb-4 flex items-center gap-2">
+                  <i className="fa-solid fa-circle-xmark text-red-500" />
+                  <span>Continuer au bricolage WhatsApp</span>
+                </p>
+                <ul className="space-y-3.5 text-sm text-[#5C5751] font-sub">
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-400">•</span>
+                    <span>Recopier les mêmes prix et renvoyer les photos des dizaines de fois par jour</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-400">•</span>
+                    <span>Perdre des clients le soir ou pendant le rush quand personne ne peut répondre</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-zinc-400">•</span>
+                    <span>Vérifier manuellement les captures MoMo et subir les erreurs de commande</span>
+                  </li>
+                </ul>
               </div>
-              <ul className="space-y-4 text-xs sm:text-sm text-zinc-600 font-sub">
-                <li className="flex items-start gap-3">
-                  <span className="text-zinc-400 font-bold shrink-0">•</span>
-                  <span>Passer vos journées à recopier les mêmes prix et envoyer des photos sur WhatsApp</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-zinc-400 font-bold shrink-0">•</span>
-                  <span>Perdre des clients le soir ou aux heures de pointe parce que personne n'est dispo pour répondre</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-zinc-400 font-bold shrink-0">•</span>
-                  <span>Vérifier manuellement les captures MoMo et gérer les erreurs de commande</span>
-                </li>
-              </ul>
+              <p className="mt-7 pt-4 border-t border-[#E8E4DE] text-xs font-sub text-[#5C5751]">
+                Résultat : heures perdues et ventes plafonnées.
+              </p>
             </div>
-            <div className="mt-8 pt-4 border-t border-zinc-100 text-xs text-zinc-400 font-sub font-medium text-center">
-              Résultat : temps perdu et chiffre d'affaires plafonné.
-            </div>
-          </div>
+          </KineticReveal>
 
-          {/* Option 2 : Oresto Pro (Recommended) */}
-          <div className="p-8 rounded-3xl bg-white border-2 border-[#FF6B00] shadow-[0_12px_36px_rgba(255,107,0,0.12)] flex flex-col justify-between relative">
-            <div className="absolute -top-3.5 right-6 bg-[#FF6B00] text-white text-[10px] font-sub font-bold px-3 py-1 rounded-full shadow-sm">
-              Choix recommandé
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2 text-[#EA580C] font-sub font-bold text-xs mb-5">
-                <i className="fa-solid fa-circle-check text-[#FF6B00] text-sm"></i>
-                Option 2 : Automatiser avec Oresto
+          <KineticReveal direction="right" delay={0.08}>
+            <Tilt3DCard maxTilt={5}>
+              <div className="h-full p-7 rounded-3xl bg-white border-2 border-[#FF6B00] flex flex-col justify-between shadow-sm">
+                <div>
+                  <p className="text-xs font-mono-data uppercase text-[#E05A00] mb-4 flex items-center gap-2 font-bold">
+                    <i className="fa-solid fa-circle-check text-[#059669]" />
+                    <span>Automatiser avec Oresto</span>
+                  </p>
+                  <ul className="space-y-3.5 text-sm text-[#141210] font-sub font-medium">
+                    <li className="flex items-start gap-2.5">
+                      <i className="fa-solid fa-check text-[#FF6B00] mt-1 text-xs shrink-0" />
+                      <span>Vitrine web pro et QR codes opérationnels en 12 minutes chrono</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <i className="fa-solid fa-check text-[#FF6B00] mt-1 text-xs shrink-0" />
+                      <span>Commandes reçues avec détails précis et paiements MoMo déjà validés</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <i className="fa-solid fa-check text-[#FF6B00] mt-1 text-xs shrink-0" />
+                      <span>Copilote IZA AI 24h/24 et support local basé au Bénin sur WhatsApp</span>
+                    </li>
+                  </ul>
+                </div>
+                <p className="mt-7 pt-4 border-t border-[#E8E4DE] text-xs font-sub font-bold text-[#059669]">
+                  Résultat : marge préservée à 100% et sérénité au quotidien.
+                </p>
               </div>
-              <ul className="space-y-4 text-xs sm:text-sm text-zinc-800 font-sub font-medium">
-                <li className="flex items-start gap-3">
-                  <i className="fa-solid fa-circle-check text-[#FF6B00] shrink-0 mt-0.5 text-xs"></i>
-                  <span>Un site vitrine pro &amp; vos QR codes opérationnels en 12 minutes chrono</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <i className="fa-solid fa-circle-check text-[#FF6B00] shrink-0 mt-0.5 text-xs"></i>
-                  <span>Les commandes arrivent avec adresses et paiements MoMo déjà validés à 100%</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <i className="fa-solid fa-circle-check text-[#FF6B00] shrink-0 mt-0.5 text-xs"></i>
-                  <span>Un assistant IA 24h/24 et un support humain local dédié par WhatsApp</span>
-                </li>
-              </ul>
-            </div>
-            <div className="mt-8 pt-4 border-t border-zinc-100 text-xs text-[#EA580C] font-sub font-bold text-center">
-              Résultat : sérénité quotidienne et commandes démultipliées.
-            </div>
-          </div>
-
+            </Tilt3DCard>
+          </KineticReveal>
         </div>
-
       </div>
     </section>
   );

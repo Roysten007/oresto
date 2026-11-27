@@ -1,110 +1,369 @@
-import React from "react";
-import { BusinessSector } from "./LandingHero";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import type { BusinessSector } from "./LandingHero";
+import { KineticReveal, Tilt3DCard } from "./MotionPrimitives";
 
 interface LandingSolutionProps {
   activeSector: BusinessSector;
 }
 
+type SolutionTab = "apercu" | "stocks";
+
+const MOBILE_SHOTS: Record<
+  BusinessSector,
+  { src: string; alt: string; title: string; summary: string }
+> = {
+  restaurant: {
+    src: "/screenshots/dashboard-restaurant-mobile.jpg",
+    alt: "Aperçu réel de l'interface Oresto Restaurant",
+    title: "Commandes cuisine & tables",
+    summary: "Tickets classés en temps réel, paiements MoMo confirmés",
+  },
+  ecommerce: {
+    src: "/screenshots/dashboard-boutique-mobile.jpg",
+    alt: "Aperçu réel de l'interface Oresto Boutique",
+    title: "Ventes & colis boutique",
+    summary: "Catalogue synchronisé, alertes de stock automatique",
+  },
+  hotel: {
+    src: "/screenshots/dashboard-hotel-mobile.jpg",
+    alt: "Aperçu réel de l'interface Oresto Hôtel & Résidence",
+    title: "Chambres & check-in direct",
+    summary: "Acomptes sécurisés, planning de disponibilité instantané",
+  },
+};
+
+const STOCK_ITEMS: Record<
+  BusinessSector,
+  { id: string; name: string; price: string; available: boolean }[]
+> = {
+  restaurant: [
+    { id: "r1", name: "Poulet Braisé & Alloco", price: "4 500 F", available: true },
+    { id: "r2", name: "Capitaine Grillé", price: "6 500 F", available: false },
+    { id: "r3", name: "Tchigan Royal", price: "3 500 F", available: true },
+  ],
+  ecommerce: [
+    { id: "e1", name: "Ensemble Wax Moderne (L)", price: "22 000 F", available: true },
+    { id: "e2", name: "Sac Cabas Raphia", price: "16 500 F", available: true },
+    { id: "e3", name: "Chemise Lin Cotonou", price: "14 000 F", available: false },
+  ],
+  hotel: [
+    { id: "h1", name: "Suite Vue Lagune", price: "40 000 F / nuit", available: true },
+    { id: "h2", name: "Studio Fidjrossè #03", price: "35 000 F / nuit", available: false },
+    { id: "h3", name: "Chambre Standard Clim", price: "22 000 F / nuit", available: true },
+  ],
+};
+
 export default function LandingSolution({ activeSector }: LandingSolutionProps) {
-  const pillars = [
-    {
-      num: "01",
-      icon: "fa-solid fa-wand-magic-sparkles",
-      title: "Votre site web pro en 12 minutes",
-      subtitle: "Aucune application à télécharger pour vos clients",
-      desc: "Vous obtenez une adresse web personnalisée (ex : oresto.app/r/votre-nom) fluide et ultrarapide sur n'importe quel smartphone. Vos clients cliquent sur votre bio Instagram/TikTok ou scannent le QR Code et commandent en 3 clics.",
-      highlights: [
-        "Ouverture immédiate sans installer d'application",
-        "Générateur de QR Codes haute définition pour tables ou comptoirs",
-        "Photos HD, variantes de tailles/couleurs et fiches détaillées",
-      ],
-    },
-    {
-      num: "02",
-      icon: "fa-solid fa-money-bill-wave",
-      title: "0% de commission • MoMo direct",
-      subtitle: "MTN MoMo, Moov Money et Celtiis Cash",
-      desc: "Contrairement aux applications de livraison qui prélèvent 25% à 30% sur vos ventes, Oresto ne retient pas un seul franc. 100% de vos recettes arrivent directement sur votre propre compte Mobile Money.",
-      highlights: [
-        "Zéro commission sur votre chiffre d'affaires",
-        "Paiements versés directement sur votre numéro marchand",
-        "Historique des encaissements clair et exportable",
-      ],
-    },
-    {
-      num: "03",
-      icon: "fa-solid fa-chart-line",
-      title: "Tableau de bord & alertes en temps réel",
-      subtitle: "Géré à 100% depuis votre smartphone",
-      desc: "Dès qu'une commande est passée, une alerte sonore retentit et un récapitulatif détaillé s'affiche sur votre téléphone. Vous mettez à jour vos stocks, ajoutez vos plats du jour ou gérez vos livraisons en un clin d'œil.",
-      highlights: [
-        "Notification sonore et WhatsApp à chaque nouvelle commande",
-        "Mise à jour des stocks et des prix en 5 secondes",
-        "Interface responsive optimisée pour smartphone Android et iPhone",
-      ],
-    },
-  ];
+  const reduced = useReducedMotion();
+  const [tab, setTab] = useState<SolutionTab>("apercu");
+  const [items, setItems] = useState(STOCK_ITEMS[activeSector]);
+  const [syncedName, setSyncedName] = useState<string | null>(null);
+  const [zoomOpen, setZoomOpen] = useState(false);
+
+  const mobileShot = MOBILE_SHOTS[activeSector];
+
+  useEffect(() => {
+    setItems(STOCK_ITEMS[activeSector]);
+    setSyncedName(null);
+  }, [activeSector]);
+
+  const toggleItem = (id: string) => {
+    setItems((prev) =>
+      prev.map((it) => {
+        if (it.id === id) {
+          setSyncedName(it.name);
+          return { ...it, available: !it.available };
+        }
+        return it;
+      })
+    );
+  };
 
   return (
-    <section id="fonctionnalites" className="py-24 bg-[#FAFAFA] relative border-t border-zinc-200">
+    <section id="fonctionnalites" className="py-16 sm:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-5xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 text-[#EA580C] text-xs font-sub font-bold mb-4">
-            <i className="fa-solid fa-layer-group text-xs"></i>
-            <span>La solution Oresto</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-heading font-black text-zinc-950 tracking-tight leading-[1.2]">
-            <span className="block sm:whitespace-nowrap">Tout ce dont votre établissement a besoin</span>
-            <span className="block sm:whitespace-nowrap">pour <span className="text-[#FF6B00]">vendre et prospérer en ligne</span></span>
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-zinc-600 font-sub font-normal max-w-2xl mx-auto leading-relaxed">
-            Une technologie simple, pensée pour encaisser par Mobile Money, gérer vos commandes sans friction et fidéliser vos clients.
-          </p>
-        </div>
-
-        {/* 3 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {pillars.map((pillar, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-3xl p-8 border border-zinc-200/90 shadow-sm hover:shadow-float transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#FF6B00] flex items-center justify-center border border-orange-100 text-lg">
-                    <i className={pillar.icon}></i>
-                  </div>
-                  <span className="text-xs font-sub font-black text-[#FF6B00] bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-100">
-                    {pillar.num}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-heading font-black text-zinc-950 tracking-tight mb-2">
-                  {pillar.title}
-                </h3>
-                <p className="text-xs font-sub font-bold text-[#EA580C] mb-4">
-                  {pillar.subtitle}
-                </p>
-                <p className="text-sm text-zinc-600 font-sub leading-relaxed mb-6">
-                  {pillar.desc}
-                </p>
-              </div>
-
-              <div className="pt-6 border-t border-zinc-100 space-y-2.5">
-                {pillar.highlights.map((h, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-xs font-sub font-medium text-zinc-700">
-                    <i className="fa-solid fa-check text-[#FF6B00] shrink-0 mt-0.5 text-xs"></i>
-                    <span>{h}</span>
-                  </div>
-                ))}
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Colonne Gauche : Switcher 2 onglets + iPhone interactif */}
+          <KineticReveal direction="left" className="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center">
+            <div className="inline-flex items-center p-1.5 rounded-2xl bg-[#F5F7FA] border border-zinc-200/80 mb-5">
+              {(
+                [
+                  { id: "apercu", label: "Aperçu mobile réel" },
+                  { id: "stocks", label: "Contrôle stocks & QR" },
+                ] as const
+              ).map((t) => {
+                const selected = tab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTab(t.id)}
+                    className={`relative px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-sub font-bold transition-colors ${
+                      selected ? "text-white" : "text-[#4B5563] hover:text-[#0B1220]"
+                    }`}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="solution-iphone-tab"
+                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                        className="absolute inset-0 rounded-xl bg-[#FF6B00] shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{t.label}</span>
+                  </button>
+                );
+              })}
             </div>
-          ))}
-        </div>
 
+            <Tilt3DCard maxTilt={5} glowColor="rgba(255, 107, 0, 0.14)" className="w-full max-w-lg rounded-[30px]">
+              <div className="w-full rounded-[30px] bg-[#F5F7FA] border border-zinc-200/70 p-6 sm:p-8 flex justify-center">
+                <div className="w-full max-w-[310px] rounded-[42px] bg-[#0B1220] p-3 shadow-[0_24px_50px_-12px_rgba(11,18,32,0.32)]">
+                  <div className="rounded-[32px] bg-white overflow-hidden">
+                    <div className="flex items-center justify-between px-5 pt-3 pb-2">
+                      <span className="text-[11px] font-sub font-bold text-[#0B1220]">09:41</span>
+                      <div className="w-20 h-5 rounded-full bg-[#0B1220]" />
+                      <div className="flex items-center gap-1 text-[10px] text-[#0B1220]">
+                        <i className="fa-solid fa-signal" />
+                        <i className="fa-solid fa-battery-full" />
+                      </div>
+                    </div>
+
+                    <div className="px-4 pb-5 pt-2 min-h-[340px] flex flex-col justify-between">
+                      <AnimatePresence mode="wait">
+                        {tab === "apercu" ? (
+                          <motion.div
+                            key={`tab-apercu-${activeSector}`}
+                            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                            transition={{ duration: 0.2 }}
+                            className="space-y-3"
+                          >
+                            <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
+                              <span className="text-xs font-display font-bold text-[#0B1220]">
+                                {mobileShot.title}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setZoomOpen(true)}
+                                className="text-[10px] font-sub font-bold text-[#FF6B00] hover:underline flex items-center gap-1"
+                              >
+                                <i className="fa-solid fa-expand text-[9px]" />
+                                <span>Agrandir</span>
+                              </button>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => setZoomOpen(true)}
+                              className="w-full rounded-xl border border-zinc-200 bg-white overflow-hidden shadow-xs block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+                            >
+                              <img
+                                src={mobileShot.src}
+                                alt={mobileShot.alt}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full aspect-[400/228] object-contain bg-white"
+                              />
+                            </button>
+
+                            <div className="rounded-xl bg-[#F5F7FA] border border-zinc-200/70 p-3 flex items-start gap-2.5">
+                              <span className="w-6 h-6 rounded-full bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
+                                <i className="fa-solid fa-check text-[10px]" />
+                              </span>
+                              <p className="text-[11px] font-sub text-[#4B5563] leading-snug">
+                                {mobileShot.summary}
+                              </p>
+                            </div>
+                          </motion.div>
+                        ) : (
+                          <motion.div
+                            key="tab-stocks"
+                            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                            transition={{ duration: 0.2 }}
+                            className="space-y-3"
+                          >
+                            <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
+                              <span className="text-xs font-display font-bold text-[#0B1220]">
+                                Stocks &amp; QR en direct
+                              </span>
+                              <span className="text-[10px] font-mono-data font-bold text-[#059669]">
+                                {syncedName ? "Synchronisé" : "1 tap"}
+                              </span>
+                            </div>
+
+                            <div className="space-y-2">
+                              {items.map((it) => (
+                                <div
+                                  key={it.id}
+                                  className="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F5F7FA] border border-zinc-200/70"
+                                >
+                                  <div className="min-w-0">
+                                    <p
+                                      className={`text-[11px] font-sub font-bold truncate ${
+                                        it.available ? "text-[#0B1220]" : "text-zinc-400 line-through"
+                                      }`}
+                                    >
+                                      {it.name}
+                                    </p>
+                                    <p className="font-mono-data text-[10px] text-[#4B5563]">
+                                      {it.price}
+                                    </p>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={it.available}
+                                    onClick={() => toggleItem(it.id)}
+                                    className={`w-9 h-5 rounded-full p-0.5 flex items-center transition-colors shrink-0 ${
+                                      it.available ? "bg-[#059669] justify-end" : "bg-zinc-300 justify-start"
+                                    }`}
+                                  >
+                                    <motion.span
+                                      layout
+                                      transition={{ type: "spring", stiffness: 500, damping: 32 }}
+                                      className="w-4 h-4 rounded-full bg-white shadow-2xs block"
+                                    />
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+
+                            <div className="rounded-xl bg-[#0B1220] p-2.5 flex items-center gap-3 text-white">
+                              <div className="relative w-12 h-12 rounded-lg bg-white/10 p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+                                <div className="grid grid-cols-5 gap-0.5 w-full h-full">
+                                  {[
+                                    1, 1, 0, 1, 1,
+                                    1, 0, 1, 0, 1,
+                                    0, 1, 1, 1, 0,
+                                    1, 0, 0, 1, 0,
+                                    1, 1, 0, 1, 1,
+                                  ].map((cell, i) => (
+                                    <span
+                                      key={i}
+                                      className={`rounded-[1px] ${cell ? "bg-white" : "bg-transparent"}`}
+                                    />
+                                  ))}
+                                </div>
+                                {!reduced && (
+                                  <div className="absolute left-1 right-1 top-0 h-[2px] bg-[#FF6B00] shadow-[0_0_8px_#FF6B00] animate-scan-line" />
+                                )}
+                              </div>
+                              <div className="min-w-0">
+                                <p className="font-mono-data text-[11px] font-bold">QR Table &amp; Comptoir</p>
+                                <p className="text-[10px] font-sub text-zinc-300">
+                                  Carte toujours à jour au scan
+                                </p>
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+
+                      <div className="pt-3 flex justify-center">
+                        <div className="w-24 h-1 rounded-full bg-zinc-200" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Tilt3DCard>
+          </KineticReveal>
+
+          {/* Colonne Droite : Copywriting 100% Oresto */}
+          <KineticReveal direction="right" className="lg:col-span-6 order-1 lg:order-2 space-y-6">
+            <div>
+              <p className="text-xs font-sub font-bold text-[#FF6B00] mb-2">
+                Ton back-office en poche
+              </p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#0B1220] tracking-[-0.025em] leading-[1.1] mb-4">
+                Pilote tes commandes, tes stocks et tes QR Codes depuis ton smartphone.
+              </h2>
+              <p className="text-base text-[#4B5563] font-sub leading-relaxed">
+                Pas besoin d'ordinateur ni de compétence technique : passe un plat ou une taille en rupture en 1 seconde, génère tes QR Codes à imprimer et supervise tous tes points de vente.
+              </p>
+            </div>
+
+            <ul className="space-y-3 text-sm font-sub font-medium text-[#0B1220]">
+              {[
+                "Vitrine web & QR Codes HD générés dès l'ouverture de ton espace",
+                "Stocks, variantes et tarifs modifiables en direct entre deux clients",
+                "Gestion multi-établissements (Restaurant, Boutique, Hôtel) sur un seul compte",
+              ].map((line, idx) => (
+                <motion.li
+                  key={line}
+                  initial={reduced ? { opacity: 1 } : { opacity: 0, x: 14 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                  className="flex items-start gap-3"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[#FFF3E8] text-[#FF6B00] flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
+                    <i className="fa-solid fa-check" />
+                  </span>
+                  <span>{line}</span>
+                </motion.li>
+              ))}
+            </ul>
+
+            <div>
+              <Link
+                to={`/register?sector=${activeSector}`}
+                className="inline-flex items-center gap-2 text-sm font-sub font-bold text-[#FF6B00] hover:text-[#E05A00] transition-colors group"
+              >
+                <span>Démarrer mes 14 jours gratuits</span>
+                <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </KineticReveal>
+        </div>
       </div>
+
+      {/* Lightbox agrandissement */}
+      <AnimatePresence>
+        {zoomOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomOpen(false)}
+            className="fixed inset-0 z-50 bg-[#0B1220]/85 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center"
+            role="dialog"
+            aria-modal="true"
+          >
+            <motion.div
+              initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl"
+            >
+              <div className="flex items-center justify-between px-5 py-3 bg-[#F9FAFB] border-b border-zinc-200">
+                <span className="font-display font-bold text-sm text-[#0B1220]">
+                  {mobileShot.title}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setZoomOpen(false)}
+                  aria-label="Fermer l'aperçu"
+                  className="w-8 h-8 rounded-full bg-white hover:bg-zinc-100 border border-zinc-200 flex items-center justify-center"
+                >
+                  <i className="fa-solid fa-xmark text-sm" />
+                </button>
+              </div>
+              <img
+                src={mobileShot.src}
+                alt={mobileShot.alt}
+                className="w-full aspect-[400/228] object-contain bg-white"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

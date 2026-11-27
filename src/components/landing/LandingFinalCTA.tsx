@@ -1,54 +1,104 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { KineticReveal, ShineOverlay } from "./MotionPrimitives";
 
 export function LandingFinalCTA() {
+  const reduced = useReducedMotion();
+
   return (
-    <section className="py-24 bg-[#FAFAFA] relative border-t border-zinc-200 overflow-hidden">
-      
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-orange-100/50 blur-[140px] rounded-full pointer-events-none" />
+    <section className="py-12 sm:py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <KineticReveal direction="up">
+          <div className="rounded-[32px] bg-[#FF6B00] text-white overflow-hidden px-6 pt-10 sm:px-12 sm:pt-14 lg:px-16 shadow-[0_24px_60px_-20px_rgba(255,107,0,0.45)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+              {/* Colonne Gauche (7 cols) : Titre blanc + QR + CTA */}
+              <div className="lg:col-span-7 pb-10 sm:pb-14">
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-white tracking-[-0.03em] leading-[1.08] mb-4">
+                  Ouvre ta vitrine Oresto aujourd'hui, teste 14 jours sans rien payer.
+                </h2>
+                <p className="text-sm sm:text-base text-white/90 font-sub leading-relaxed max-w-xl mb-7">
+                  Mets ton menu, ta boutique ou tes chambres en ligne en quelques minutes. Tes clients paient par Mobile Money ou carte et tu gardes 100 % de chaque vente.
+                </p>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div className="flex flex-wrap items-center gap-4 mb-5">
+                  {/* Bloc QR blanc compact */}
+                  <div className="w-16 h-16 rounded-2xl bg-white p-2 shrink-0 shadow-md flex items-center justify-center">
+                    <div className="grid grid-cols-5 gap-0.5 w-full h-full">
+                      {[
+                        1, 1, 0, 1, 1,
+                        1, 0, 1, 0, 1,
+                        0, 1, 1, 1, 0,
+                        1, 0, 0, 1, 0,
+                        1, 1, 0, 1, 1,
+                      ].map((cell, i) => (
+                        <span
+                          key={i}
+                          className={`rounded-[1px] ${cell ? "bg-[#0B1220]" : "bg-transparent"}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
 
-        {/* Master CTA Banner Box in Structured Dark (#0A0A0A) */}
-        <div className="bg-[#0A0A0A] rounded-3xl sm:rounded-[36px] border border-zinc-800 p-8 sm:p-14 text-white text-center shadow-dark-card relative overflow-hidden">
-          
-          <div className="max-w-2xl mx-auto relative z-10">
-            <h3 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight mb-4">
-              Passez au niveau supérieur dès aujourd'hui
-            </h3>
-            <p className="text-zinc-300 font-sub text-base sm:text-lg mb-8 font-normal leading-relaxed">
-              Activez vos 14 jours gratuits. Configurez votre catalogue ou menu, imprimez vos QR codes et recevez vos premières commandes sans débourser un centime.
-            </p>
+                  <motion.div
+                    whileHover={reduced ? undefined : { scale: 1.02 }}
+                    whileTap={reduced ? undefined : { scale: 0.98 }}
+                  >
+                    <Link
+                      to="/register"
+                      className="relative overflow-hidden px-7 py-4 rounded-2xl bg-[#0B1220] hover:bg-zinc-900 text-white font-sub font-bold text-sm shadow-lg transition-colors inline-flex items-center gap-2"
+                    >
+                      <ShineOverlay />
+                      <span className="relative z-10">Créer mon espace gratuit</span>
+                      <i className="fa-solid fa-arrow-right relative z-10 text-xs" />
+                    </Link>
+                  </motion.div>
+                </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/register"
-                className="w-full sm:w-auto px-9 py-4 rounded-full bg-[#FF6B00] hover:bg-[#EA580C] text-white font-sub font-bold text-sm shadow-braised transition-all flex items-center justify-center gap-2.5 group active:scale-95"
-              >
-                <span>Activer mes 14 jours d'essai gratuit</span>
-                <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-              </Link>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-sub font-medium text-zinc-400">
-              <div className="flex items-center gap-1.5">
-                <i className="fa-solid fa-shield-halved text-[#FF6B00]"></i>
-                <span>Sans carte bancaire</span>
+                <Link
+                  to="/devenir-prestataire"
+                  className="text-xs font-sub font-semibold text-white/95 hover:text-white underline underline-offset-4"
+                >
+                  Devenir Apporteur d'Affaires (20% récurrents à vie)
+                </Link>
               </div>
-              <div className="flex items-center gap-1.5">
-                <i className="fa-solid fa-circle-check text-[#FF6B00]"></i>
-                <span>Résiliation en 1 clic</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <i className="fa-solid fa-phone text-[#FF6B00]"></i>
-                <span>Assistance Bénin au +229 01 43 40 53 61</span>
+
+              {/* Colonne Droite (5 cols) : Véritable capture Oresto mobile dans le châssis qui s'élève */}
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <motion.div
+                  initial={reduced ? undefined : { y: 36 }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ type: "spring", stiffness: 220, damping: 24 }}
+                  className="w-full max-w-[320px] rounded-t-[36px] bg-[#0B1220] p-3 pb-0 shadow-2xl"
+                >
+                  <div className="rounded-t-[26px] bg-white px-3.5 pt-3 pb-5 text-[#0B1220]">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[11px] font-sub font-bold">09:41</span>
+                      <div className="w-16 h-4 rounded-full bg-[#0B1220]" />
+                      <i className="fa-solid fa-signal text-[10px]" />
+                    </div>
+
+                    <div className="rounded-xl overflow-hidden border border-zinc-200 bg-white mb-3">
+                      <img
+                        src="/screenshots/dashboard-restaurant-mobile.jpg"
+                        alt="Tableau de bord réel Oresto encaissant directement par Mobile Money"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full aspect-[400/228] object-contain bg-white"
+                      />
+                    </div>
+
+                    <div className="rounded-2xl bg-[#F5F7FA] border border-zinc-200/70 p-3 flex items-center justify-between text-xs">
+                      <span className="font-sub font-semibold text-[#4B5563]">Commission Oresto</span>
+                      <span className="font-mono-data font-bold text-[#059669]">0 FCFA</span>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
             </div>
           </div>
-
-        </div>
-
+        </KineticReveal>
       </div>
     </section>
   );

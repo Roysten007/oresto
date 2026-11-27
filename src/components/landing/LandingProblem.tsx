@@ -1,160 +1,180 @@
 import React, { useState } from "react";
-import { BusinessSector } from "./LandingHero";
+import { Link } from "react-router-dom";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import type { BusinessSector } from "./LandingHero";
+import { AnimatedNumber, KineticReveal, Tilt3DCard } from "./MotionPrimitives";
 
 interface LandingProblemProps {
-  activeSector?: BusinessSector;
+  activeSector: BusinessSector;
+  onSelectSector?: (sector: BusinessSector) => void;
 }
 
-export function LandingProblem({ activeSector = "restaurant" }: LandingProblemProps) {
-  const [selectedSector, setSelectedSector] = useState<BusinessSector>(activeSector);
+const SECTOR_RATES: Record<
+  BusinessSector,
+  {
+    ticket: number;
+    rate: number;
+    unit: string;
+    photo: string;
+    alt: string;
+    badgeText: string;
+    situationTitle: string;
+    copy: string;
+  }
+> = {
+  restaurant: {
+    ticket: 4000,
+    rate: 0.25,
+    unit: "commandes / semaine",
+    photo: "/photos/merchant-restaurant.jpg",
+    alt: "Restauratrice gérant ses tickets cuisine Oresto sur smartphone",
+    badgeText: "0% de commission sur chaque plat · Direct MoMo",
+    situationTitle: "Plus d'appels manqués ni de livreurs hors de prix.",
+    copy: "En plein coup de feu, personne n'a le temps d'épeler le menu au téléphone. Avec Oresto, tes clients scannent à table ou commandent sur ton lien, paient en direct et tu gardes 100 % de ta recette.",
+  },
+  ecommerce: {
+    ticket: 15000,
+    rate: 0.2,
+    unit: "ventes / semaine",
+    photo: "/photos/merchant-boutique.jpg",
+    alt: "Commerçante de mode préparant une commande validée sur Oresto",
+    badgeText: "Stocks synchronisés · Paiement avant livraison",
+    situationTitle: "Arrête de perdre des ventes dans tes DM WhatsApp.",
+    copy: "Répondre 50 fois « c'est combien » sans que la cliente confirme te fait perdre des heures. Ton catalogue Oresto montre tailles, couleurs et dispo en direct jusqu'à l'encaissement MoMo.",
+  },
+  hotel: {
+    ticket: 50000,
+    rate: 0.2,
+    unit: "nuitées / semaine",
+    photo: "/photos/merchant-hotel.jpg",
+    alt: "Directrice de résidence hôtelière confirmant une réservation en direct",
+    badgeText: "Réservations directes · 0% de commission OTA",
+    situationTitle: "Garde les 20 % que les centrales te prélèvent.",
+    copy: "Tes voyageurs et clients de la diaspora réservent directement sur ta vitrine, consultent tes chambres libres et paient leur acompte par Mobile Money ou carte bancaire.",
+  },
+};
 
-  const sectors = [
-    { id: "restaurant" as BusinessSector, label: "Restaurants & maquis", icon: "fa-solid fa-utensils" },
-    { id: "ecommerce" as BusinessSector, label: "Boutiques & commerces", icon: "fa-solid fa-bag-shopping" },
-    { id: "hotel" as BusinessSector, label: "Hôtels & résidences", icon: "fa-solid fa-hotel" },
-  ];
-
-  const problemContent = {
-    restaurant: {
-      subtitle: "Chaque service de midi ou de week-end, les mêmes frictions ralentissent votre équipe et réduisent votre marge.",
-      cards: [
-        {
-          num: "01",
-          icon: "fa-solid fa-percent",
-          title: "25% à 30% de commission envolés chez les intermédiaires",
-          desc: "Sur un plat vendu 4 000 FCFA, vous laissez plus de 1 000 FCFA à des plateformes tierces alors que c'est vous qui achetez les denrées et cuisinez.",
-        },
-        {
-          num: "02",
-          icon: "fa-solid fa-phone-slash",
-          title: "Le coup de feu de midi ralenti par les appels et messages",
-          desc: "Votre équipe passe un temps précieux à épeler les prix et le menu du jour au téléphone pendant que les clients en salle attendent et que le service prend du retard.",
-        },
-        {
-          num: "03",
-          icon: "fa-solid fa-clock-rotate-left",
-          title: "Des clients perdus le soir par manque de réactivité",
-          desc: "Un client qui attend 15 minutes une réponse sur WhatsApp pour savoir ce qu'il reste en cuisine commande immédiatement chez un concurrent plus rapide.",
-        },
-      ],
-    },
-    ecommerce: {
-      subtitle: "Vendre par simples messages WhatsApp sans catalogue automatisé freine la croissance de votre boutique.",
-      cards: [
-        {
-          num: "01",
-          icon: "fa-solid fa-comments",
-          title: "« C'est combien le prix ? » répété 50 fois par jour",
-          desc: "Envoyer manuellement des photos, repréciser les tailles disponibles et renseigner les prix un par un consomme l'intégralité de vos journées sans garantie de vente.",
-        },
-        {
-          num: "02",
-          icon: "fa-solid fa-receipt",
-          title: "La course épuisante après les captures Mobile Money",
-          desc: "Vérifier chaque capture d'écran de virement, traquer les faux messages de transfert et croiser les transactions ralentit considérablement la préparation de vos colis.",
-        },
-        {
-          num: "03",
-          icon: "fa-solid fa-box-open",
-          title: "Des ruptures de stock vendues par inadvertance",
-          desc: "Sans inventaire centralisé et synchronisé en direct, un article déjà vendu à un premier client est souvent promis à un autre, provoquant déceptions et remboursements.",
-        },
-      ],
-    },
-    hotel: {
-      subtitle: "Remplir vos chambres ou vos appartements meublés ne devrait pas vous coûter des fortunes en commissions.",
-      cards: [
-        {
-          num: "01",
-          icon: "fa-solid fa-hand-holding-dollar",
-          title: "Des commissions exorbitantes versées aux centrales en ligne",
-          desc: "Sur une nuitée à 50 000 FCFA, jusqu'à 10 000 FCFA sont prélevés par des plateformes internationales alors que le voyageur cherchait directement votre établissement.",
-        },
-        {
-          num: "02",
-          icon: "fa-solid fa-calendar-xmark",
-          title: "Le planning des disponibilités tenu sur papier ou notes",
-          desc: "Les doubles réservations involontaires, les confirmations tardives et le manque de visibilité en temps réel créent des litiges embarrassants à l'accueil.",
-        },
-        {
-          num: "03",
-          icon: "fa-solid fa-shield-xmark",
-          title: "Des acomptes et cautions complexes à sécuriser",
-          desc: "Exiger un déplacement physique ou attendre un virement bancaire décourage les voyageurs pressés prêts à bloquer leur séjour immédiatement par Mobile Money.",
-        },
-      ],
-    },
-  };
-
-  const current = problemContent[selectedSector];
+export function LandingProblem({ activeSector }: LandingProblemProps) {
+  const reduced = useReducedMotion();
+  const [weeklyVolume, setWeeklyVolume] = useState<number>(35);
+  const current = SECTOR_RATES[activeSector];
+  const monthlyLoss = Math.round(weeklyVolume * 4 * current.ticket * current.rate);
+  const netSaved = Math.max(0, monthlyLoss - 5000);
 
   return (
-    <section className="py-24 bg-[#FAFAFA] relative">
+    <section className="py-16 sm:py-24 bg-white border-t border-zinc-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="max-w-4xl mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 text-[#EA580C] text-xs font-sub font-bold mb-4">
-            <i className="fa-solid fa-triangle-exclamation text-xs"></i>
-            <span>Le problème</span>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Colonne Gauche : Photo dynamique selon l'activité + Tilt3DCard */}
+          <KineticReveal direction="left" className="lg:col-span-6">
+            <Tilt3DCard maxTilt={5} glowColor="rgba(255, 107, 0, 0.12)" className="rounded-[28px]">
+              <div className="relative rounded-[28px] overflow-hidden bg-[#F5F7FA] aspect-[4/3] shadow-[0_20px_50px_-20px_rgba(11,18,32,0.14)] group">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeSector}
+                    src={current.photo}
+                    alt={current.alt}
+                    loading="lazy"
+                    decoding="async"
+                    initial={reduced ? { opacity: 1 } : { opacity: 0.35, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0.35 }}
+                    transition={{ duration: 0.35, ease: "easeOut" }}
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </AnimatePresence>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-heading font-black text-zinc-950 tracking-tight leading-[1.2] mb-4">
-            <span className="block sm:whitespace-nowrap">Les 3 freins qui font perdre des ventes</span>
-            <span className="block text-[#FF6B00] sm:whitespace-nowrap">à votre commerce au quotidien</span>
-          </h2>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`badge-${activeSector}`}
+                    initial={reduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                    transition={{ duration: 0.25 }}
+                    className="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl px-4 py-2.5 shadow-lg flex items-center gap-2.5"
+                  >
+                    <span className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] flex items-center justify-center shrink-0">
+                      <i className="fa-solid fa-check text-[11px]" />
+                    </span>
+                    <span className="text-xs font-sub font-bold text-[#0B1220]">
+                      {current.badgeText}
+                    </span>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </Tilt3DCard>
+          </KineticReveal>
 
-          <p className="text-base sm:text-lg text-zinc-600 font-sub font-normal max-w-2xl leading-relaxed">
-            {current.subtitle}
-          </p>
-        </div>
+          {/* Colonne Droite : Copywriting original Oresto + Calculateur d'économie */}
+          <KineticReveal direction="right" className="lg:col-span-6 space-y-6">
+            <div>
+              <p className="text-xs font-sub font-bold text-[#FF6B00] mb-2">
+                {current.situationTitle}
+              </p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#0B1220] tracking-[-0.025em] leading-[1.1] mb-4">
+                Ce que les intermédiaires et les appels te coûtent chaque mois.
+              </h2>
+              <p className="text-base text-[#4B5563] font-sub leading-relaxed">
+                {current.copy}
+              </p>
+            </div>
 
-        {/* Sélecteur de secteur d'activité propre et interactif */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-8">
-          {sectors.map((sec) => (
-            <button
-              key={sec.id}
-              onClick={() => setSelectedSector(sec.id)}
-              className={`px-4 py-2 rounded-full text-xs font-sub font-bold transition-all flex items-center gap-2 ${
-                selectedSector === sec.id
-                  ? "bg-[#FF6B00] text-white shadow-braised scale-102"
-                  : "bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200 shadow-xs"
-              }`}
-            >
-              <i className={`${sec.icon} text-xs`}></i>
-              <span>{sec.label}</span>
-            </button>
-          ))}
-        </div>
+            {/* Calculateur clair sur fond doux */}
+            <div className="rounded-2xl bg-[#F5F7FA] border border-zinc-200/70 p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-sub font-bold text-[#0B1220]">
+                  Marge récupérée face aux intermédiaires ({Math.round(current.rate * 100)}%)
+                </span>
+                <span className="font-mono-data text-xs font-bold text-[#FF6B00]">
+                  {weeklyVolume} {current.unit}
+                </span>
+              </div>
 
-        {/* 3-Column Grid Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {current.cards.map((card, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-3xl p-7 sm:p-8 border border-zinc-200/90 shadow-sm hover:shadow-float transition-all duration-300 flex flex-col justify-between group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#FF6B00] flex items-center justify-center border border-orange-100 text-lg group-hover:scale-105 transition-transform">
-                    <i className={card.icon}></i>
-                  </div>
-                  <span className="text-xs font-sub font-bold text-zinc-400 bg-zinc-50 border border-zinc-200/80 px-2.5 py-1 rounded-lg">
-                    {card.num}
+              <input
+                type="range"
+                min={10}
+                max={150}
+                step={5}
+                value={weeklyVolume}
+                onChange={(e) => setWeeklyVolume(Number(e.target.value))}
+                aria-label="Volume hebdomadaire estimé"
+                className="w-full accent-[#FF6B00] cursor-pointer mb-4"
+              />
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl bg-white border border-zinc-200/70 p-3.5">
+                  <span className="text-[11px] font-sub text-[#4B5563] block">
+                    Abonnement Oresto fixe
+                  </span>
+                  <span className="font-mono-data font-bold text-base sm:text-lg text-[#0B1220]">
+                    5 000 F / mois
                   </span>
                 </div>
-
-                <h3 className="text-lg sm:text-xl font-heading font-black text-zinc-950 tracking-tight mb-3 leading-snug">
-                  {card.title}
-                </h3>
-                <p className="text-sm text-zinc-600 font-sub font-normal leading-relaxed">
-                  {card.desc}
-                </p>
+                <div className="rounded-xl bg-white border border-emerald-200 p-3.5">
+                  <span className="text-[11px] font-sub text-[#059669] block font-semibold">
+                    Net sauvé chaque mois
+                  </span>
+                  <AnimatedNumber
+                    value={netSaved}
+                    prefix="+"
+                    suffix=" F"
+                    className="font-mono-data font-bold text-base sm:text-lg text-[#059669]"
+                  />
+                </div>
               </div>
             </div>
-          ))}
-        </div>
 
+            <div>
+              <Link
+                to={`/register?sector=${activeSector}`}
+                className="inline-flex items-center gap-2 text-sm font-sub font-bold text-[#FF6B00] hover:text-[#E05A00] transition-colors group"
+              >
+                <span>Lancer mon essai gratuit de 14 jours</span>
+                <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </KineticReveal>
+        </div>
       </div>
     </section>
   );

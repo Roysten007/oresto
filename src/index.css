@@ -84,6 +84,9 @@
 }
 
 @layer utilities {
+  .font-display {
+    font-family: 'Bricolage Grotesque', 'Montserrat', sans-serif;
+  }
   .font-heading {
     font-family: 'Montserrat', sans-serif;
   }
@@ -92,6 +95,9 @@
   }
   .font-body {
     font-family: 'Outfit', sans-serif;
+  }
+  .font-mono-data {
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
@@ -111,6 +117,26 @@
   100% { transform: translateX(-50%); }
 }
 
+@keyframes scroll-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse-slow {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes shine-sweep {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  45%, 100% { transform: translateX(340%) skewX(-18deg); }
+}
+
 .animate-fade-in-up {
   animation: fade-in-up 0.6s ease-out forwards;
 }
@@ -122,6 +148,51 @@
 
 .animate-scroll-left:hover {
   animation-play-state: paused;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-scroll-right:hover {
+  animation-play-state: paused;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-shine-sweep {
+  animation: shine-sweep 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes beam-rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.hero-beam-glow {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 280deg,
+    rgba(255, 107, 0, 0.9) 325deg,
+    rgba(255, 190, 120, 0.95) 345deg,
+    transparent 360deg
+  );
+  animation: beam-rotate 7s linear infinite;
+  will-change: transform;
 }
 
 .card-hover {
@@ -205,6 +276,53 @@ html {
 
 .shadow-dark-card {
   box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* 2026 Editorial Porcelain & Obsidian Surfaces */
+.bg-porcelain-mesh {
+  background-color: #FBF9F6;
+  background-image:
+    radial-gradient(58% 45% at 15% 10%, rgba(255, 107, 0, 0.07), transparent 65%),
+    radial-gradient(45% 40% at 88% 18%, rgba(234, 88, 12, 0.05), transparent 65%);
+}
+
+.bg-obsidian-grid {
+  background-color: #0C0B0A;
+  background-image:
+    radial-gradient(55% 45% at 50% 0%, rgba(255, 107, 0, 0.14), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+@keyframes scan-line {
+  0%, 100% {
+    transform: translateY(6px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(94px);
+    opacity: 1;
+  }
+}
+
+.animate-scan-line {
+  animation: scan-line 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-left,
+  .animate-scroll-right,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-shine-sweep,
+  .hero-beam-glow,
+  .animate-scan-line,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
 }
 
 

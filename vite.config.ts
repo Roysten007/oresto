@@ -73,6 +73,7 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks(id: string) {
             if (id.includes("node_modules")) {
+              if (id.includes("three")) return "vendor-three";
               if (id.includes("firebase")) return "vendor-firebase";
               if (id.includes("leaflet") || id.includes("@react-google-maps")) return "vendor-maps";
             }
