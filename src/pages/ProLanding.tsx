@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import Navbar from "../components/landing/Navbar";
 import Footer from "../components/landing/Footer";
 import LandingHero, { BusinessSector } from "../components/landing/LandingHero";
@@ -13,6 +14,8 @@ import LandingReviews from "../components/landing/LandingReviews";
 import LandingValueStack from "../components/landing/LandingValueStack";
 import LandingFAQ from "../components/landing/LandingFAQ";
 import LandingFinalCTA from "../components/landing/LandingFinalCTA";
+import LandingChoiceComparison from "../components/landing/LandingChoiceComparison";
+import LandingWhatsAppFloat from "../components/landing/LandingWhatsAppFloat";
 import SEOHead from "../components/SEOHead";
 
 const AIChatBot = React.lazy(() => import("../components/AIChatBot"));
@@ -48,8 +51,7 @@ export default function ProLanding() {
   const [activeSector, setActiveSector] = useState<BusinessSector>("restaurant");
 
   return (
-    <div className="min-h-screen bg-white text-[#0B1220] font-sub selection:bg-orange-100 selection:text-[#E05A00] overflow-x-clip">
-      {/* Balises SEO & Schema.org JSON-LD */}
+    <div className="min-h-screen bg-white text-[#0B1220] font-sub antialiased selection:bg-orange-100 selection:text-[#E05A00] overflow-x-clip">
       <SEOHead
         title="Oresto — Digitalisez votre Restaurant, Boutique ou Hôtel en Afrique"
         description="Plateforme SaaS tout-en-un pour restaurants, boutiques e-commerce et résidences/hôtels en Afrique. Catalogue en ligne, commandes directes WhatsApp et Mobile Money sans commission."
@@ -69,63 +71,53 @@ export default function ProLanding() {
         jsonLd={LANDING_JSON_LD}
       />
 
-      {/* Navigation blanche épurée + Barre de progression */}
       <Navbar />
 
       <main>
-        {/* 1. Hero clair ensoleillé (photo humaine + sélecteur secteur) */}
         <LandingHero activeSector={activeSector} onSelectSector={setActiveSector} />
 
-        {/* 2. Histoire humaine & Calculateur d'économie */}
-        <div id="probleme">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5 }}
+        >
           <LandingProblem activeSector={activeSector} />
-        </div>
+        </motion.div>
 
-        {/* 3. Simulation interactive 2 onglets dans iPhone (Côté client / Côté gérant) */}
-        <div id="simulation">
-          <LandingInteractiveDemo activeSector={activeSector} />
-        </div>
+        <LandingInteractiveDemo activeSector={activeSector} />
 
-        {/* 4. Alternance iPhone Stocks & QR Code */}
-        <div id="fonctionnalites">
-          <LandingSolution activeSector={activeSector} />
-        </div>
+        <LandingSolution activeSector={activeSector} />
 
-        {/* 5. Grande bannière photo plein cadre + carte flottante blanche */}
         <LandingPivot />
 
-        {/* 6. Sélecteur interactif pays & réseaux d'Afrique de l'Ouest */}
         <LandingPaymentMarquee />
 
-        {/* 7. IZA AI sur iPhone clair */}
         <LandingIzaSection />
 
-        {/* 8. Programme Partenaires & Affiliation (photo atelier + simulateur 20%) */}
         <LandingAffiliateSection />
 
-        {/* 9. Avis commerçants vérifiés */}
         <LandingReviews />
 
-        {/* 10. Tarifs transparents */}
+        {/* Comparison section — not used elsewhere */}
+        <LandingChoiceComparison />
+
         <div id="tarifs">
           <LandingValueStack activeSector={activeSector} />
         </div>
 
-        {/* 11. Questions fréquentes */}
-        <div id="faq">
-          <LandingFAQ />
-        </div>
+        <LandingFAQ />
 
-        {/* 12. Bannière finale orange #FF6B00 avec QR + iPhone émergent */}
         <LandingFinalCTA />
       </main>
 
-      {/* Assistant IA Flottant IZA (uniquement le logo du robot) */}
       <React.Suspense fallback={null}>
         <AIChatBot mode="landing" />
       </React.Suspense>
 
-      {/* Footer officiel */}
+      {/* Floating WhatsApp support — not used elsewhere */}
+      <LandingWhatsAppFloat />
+
       <Footer />
     </div>
   );

@@ -6,9 +6,9 @@ import {
   AnimatedNumber,
   KineticReveal,
   ScrollPerspectiveStage,
-  ShineOverlay,
   Tilt3DCard,
 } from "./MotionPrimitives";
+import { Maximize2, Plus, Zap } from "lucide-react";
 
 interface LandingInteractiveDemoProps {
   activeSector: BusinessSector;
@@ -20,7 +20,7 @@ type InterfaceTab = BusinessSector | "apporteur";
 interface InterfaceConfig {
   id: InterfaceTab;
   label: string;
-  icon: string;
+  icon: React.ReactNode;
   url: string;
   screenshot: string;
   alt: string;
@@ -35,7 +35,7 @@ const INTERFACES: InterfaceConfig[] = [
   {
     id: "restaurant",
     label: "Restaurant & Maquis",
-    icon: "fa-solid fa-utensils",
+    icon: <span className="text-[#FF6B00]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11h18M5 11c0 4-2 6-2 6s3 2 6 2 6-2 6-2"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg></span>,
     url: "oresto.app/resto/tableau-de-bord",
     screenshot: "/screenshots/dashboard-restaurant.png",
     alt: "Véritable tableau de bord Oresto Restaurant avec suivi des commandes, cuisine et encaissements MoMo",
@@ -49,7 +49,7 @@ const INTERFACES: InterfaceConfig[] = [
   {
     id: "ecommerce",
     label: "Boutique & Mode",
-    icon: "fa-solid fa-bag-shopping",
+    icon: <span className="text-[#FF6B00]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>,
     url: "oresto.app/boutique/commandes",
     screenshot: "/screenshots/dashboard-boutique.png",
     alt: "Véritable tableau de bord Oresto Boutique avec catalogue, stocks et ventes Mobile Money",
@@ -63,7 +63,7 @@ const INTERFACES: InterfaceConfig[] = [
   {
     id: "hotel",
     label: "Hôtel & Résidence",
-    icon: "fa-solid fa-hotel",
+    icon: <span className="text-[#FF6B00]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/><path d="m9 16 .348-.24c1.465-.82 2.338-1.39 3.652-2.26 1.14-.79 1.808-1.57 2.476-3"/></svg></span>,
     url: "oresto.app/hotel/reservations",
     screenshot: "/screenshots/dashboard-hotel.png",
     alt: "Véritable tableau de bord Oresto Hôtel & Résidence avec disponibilités chambres et acomptes directs",
@@ -77,7 +77,7 @@ const INTERFACES: InterfaceConfig[] = [
   {
     id: "apporteur",
     label: "Espace Partenaire",
-    icon: "fa-solid fa-handshake",
+    icon: <span className="text-[#FF6B00]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>,
     url: "oresto.app/partenaire/commissions",
     screenshot: "/screenshots/dashboard-apporteur.png",
     alt: "Véritable espace Partenaire Oresto affichant les commerçants parrainés et commissions de 20%",
@@ -133,21 +133,21 @@ export default function LandingInteractiveDemo({
   };
 
   return (
-    <section id="simulation" className="py-16 sm:py-24 bg-[#F5F7FA] border-y border-zinc-200/60">
+    <section id="simulation" className="py-16 sm:py-24 bg-white border-b border-zinc-200/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <KineticReveal direction="up" className="text-center max-w-3xl mx-auto mb-10">
-          <p className="text-xs font-sub font-bold text-[#FF6B00] mb-2">
-            Les vraies interfaces de la plateforme
+          <p className="text-xs font-bold text-[#FF6B00] mb-2 uppercase tracking-wider">
+            Les vraies interfaces
           </p>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-[#0B1220] tracking-[-0.025em] leading-[1.08] mb-4">
+          <h2 className="font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-[#0B1220] tracking-tight leading-[1.08] mb-4">
             Découvre les vrais tableaux de bord Oresto en direct.
           </h2>
-          <p className="text-sm sm:text-base text-[#4B5563] font-sub leading-relaxed">
-            Pas d'illustration approximative : inspecte les véritables écrans utilisés chaque jour par les restaurants, boutiques, résidences et apporteurs d'affaires sur Oresto.
+          <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
+            Pas d&apos;illustration approximative : inspecte les véritables écrans utilisés chaque jour par les restaurants, boutiques, résidences et apporteurs d&apos;affaires.
           </p>
         </KineticReveal>
 
-        {/* Sélecteur 4 onglets */}
+        {/* 4 tabs selector */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
           {INTERFACES.map((item) => {
             const isActive = item.id === selectedTab;
@@ -156,31 +156,31 @@ export default function LandingInteractiveDemo({
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectTab(item.id)}
-                className={`relative px-4 py-2.5 rounded-full text-xs sm:text-sm font-sub font-bold transition-colors border flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] ${
+                className={`relative px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors border flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] ${
                   isActive
                     ? "text-white border-[#FF6B00]"
-                    : "bg-white text-[#4B5563] border-zinc-200 hover:text-[#0B1220] hover:border-zinc-300"
+                    : "bg-white text-[#4B5563] border-zinc-200 hover:text-[#0B1220]"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="real-screen-tab"
                     transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-[#FF6B00] shadow-braised"
+                    className="absolute inset-0 rounded-full bg-[#FF6B00]"
                   />
                 )}
-                <i className={`${item.icon} relative z-10 text-xs`} />
+                <span className="relative z-10">{item.icon}</span>
                 <span className="relative z-10">{item.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Scène de démonstration avec vraie capture non rognée (720/411) */}
+        {/* Browser capture */}
         <ScrollPerspectiveStage className="max-w-5xl mx-auto">
-          <Tilt3DCard maxTilt={4} glowColor="rgba(255, 107, 0, 0.14)" className="rounded-[28px]">
+          <Tilt3DCard maxTilt={3} glowColor="rgba(255, 107, 0, 0.12)" className="rounded-[28px]">
             <div className="rounded-[28px] bg-white border border-zinc-200/90 shadow-[0_28px_70px_-24px_rgba(11,18,32,0.18)] overflow-hidden">
-              {/* Barre navigateur claire + bouton Agrandir */}
+              {/* Browser bar */}
               <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#F9FAFB] border-b border-zinc-200/80">
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
@@ -189,23 +189,21 @@ export default function LandingInteractiveDemo({
                 </div>
 
                 <div className="flex-1 max-w-md mx-auto bg-white border border-zinc-200/90 rounded-lg px-3 py-1 flex items-center justify-center gap-2 min-w-0">
-                  <i className="fa-solid fa-lock text-[10px] text-[#059669] shrink-0" />
-                  <span className="font-mono-data text-[11px] text-[#4B5563] truncate">
-                    {current.url}
-                  </span>
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="10" x="5" y="7" rx="1"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+                  <span className="font-mono text-[11px] text-[#4B5563] truncate">{current.url}</span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#0B1220] text-[#0B1220] hover:text-white border border-zinc-200 text-xs font-sub font-bold transition-colors flex items-center gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#0B1220] text-[#0B1220] hover:text-white border border-zinc-200 text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
                 >
-                  <i className="fa-solid fa-expand text-[11px]" />
-                  <span>Agrandir</span>
+                  <Maximize2 size={12} />
+                  <span className="hidden sm:inline">Agrandir</span>
                 </button>
               </div>
 
-              {/* Capture réelle complète aspect-[720/411] */}
+              {/* Screenshot capture */}
               <div className="relative bg-white aspect-[720/411] w-full overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.img
@@ -214,62 +212,59 @@ export default function LandingInteractiveDemo({
                     alt={current.alt}
                     loading="lazy"
                     decoding="async"
-                    initial={reduced ? { opacity: 1 } : { opacity: 0.25, scale: 0.99 }}
+                    initial={reduced ? { opacity: 1 } : { opacity: 0.2, scale: 0.99 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={reduced ? { opacity: 0 } : { opacity: 0.25 }}
-                    transition={{ duration: 0.28, ease: "easeOut" }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0.2 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
                     onClick={() => setLightboxOpen(true)}
                     className="w-full h-full object-contain bg-white cursor-zoom-in"
                   />
                 </AnimatePresence>
 
-                {/* Toast dynamique d'encaissement simulé */}
+                {/* Live simulation toast */}
                 <AnimatePresence>
                   {showToast && (
                     <motion.div
-                      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.95 }}
+                      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 16, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
                       transition={{ type: "spring", stiffness: 320, damping: 24 }}
                       className="absolute bottom-4 right-4 bg-[#0B1220] text-white rounded-2xl px-4 py-3 shadow-2xl border border-white/10 flex items-center gap-3 max-w-xs sm:max-w-sm"
                     >
-                      <span className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-400 flex items-center justify-center shrink-0">
-                        <i className="fa-solid fa-bolt text-xs" />
+                      <span className="w-8 h-8 rounded-full bg-[#FF6B00]/20 border border-[#FF6B00] text-[#FF6B00] flex items-center justify-center shrink-0">
+                        <Zap size={14} />
                       </span>
                       <div className="min-w-0">
-                        <p className="font-mono-data font-bold text-xs sm:text-sm text-white">
+                        <p className="font-mono font-bold text-xs sm:text-sm text-white">
                           +{current.simAmount.toLocaleString("fr-FR")} FCFA reçus
                         </p>
-                        <p className="text-[11px] font-sub text-zinc-300 truncate">
+                        <p className="text-[11px] text-zinc-300 truncate">
                           {current.simLabel} · {current.simChannel}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => setShowToast(false)}
-                        aria-label="Fermer la notification"
+                        aria-label="Fermer"
                         className="text-zinc-400 hover:text-white ml-1"
                       >
-                        <i className="fa-solid fa-xmark text-xs" />
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                       </button>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
 
-              {/* Barre interactive en bas du lecteur : Simulation + Recette live */}
+              {/* Bottom control bar */}
               <div className="px-5 sm:px-7 py-4 bg-[#F9FAFB] border-t border-zinc-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <p className="text-xs sm:text-sm font-sub text-[#4B5563] max-w-xl">
-                  {current.caption}
-                </p>
-
+                <p className="text-xs sm:text-sm text-[#4B5563] max-w-xl">{current.caption}</p>
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <div className="px-3.5 py-2 rounded-xl bg-white border border-zinc-200/90 flex items-center gap-2">
-                    <span className="text-[11px] font-sub text-[#4B5563]">Caisse du jour :</span>
+                    <span className="text-[11px] text-[#4B5563]">Caisse du jour :</span>
                     <AnimatedNumber
                       value={currentRevenue}
                       suffix=" F"
-                      className="font-mono-data font-bold text-sm text-[#059669]"
+                      className="font-mono font-bold text-sm text-[#059669]"
                     />
                   </div>
 
@@ -278,19 +273,16 @@ export default function LandingInteractiveDemo({
                     whileHover={reduced ? undefined : { scale: 1.02 }}
                     whileTap={reduced ? undefined : { scale: 0.97 }}
                     onClick={handleSimulateOrder}
-                    className="relative overflow-hidden px-4 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-sub font-bold shadow-braised transition-colors flex items-center gap-2"
+                    className="relative overflow-hidden px-4 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold transition-colors flex items-center gap-2 shadow-[0_6px_16px_-4px_rgba(255,107,0,0.35)]"
                   >
-                    <ShineOverlay />
-                    <i className="fa-solid fa-plus relative z-10 text-[11px]" />
-                    <span className="relative z-10">
-                      Simuler un encaissement (+{current.simAmount.toLocaleString("fr-FR")} F)
-                    </span>
+                    <Plus size={13} />
+                    <span>Simuler +{current.simAmount.toLocaleString("fr-FR")} F</span>
                   </motion.button>
 
                   {selectedTab !== "apporteur" && (
                     <Link
                       to={`/register?sector=${selectedTab}`}
-                      className="text-xs font-sub font-bold text-[#0B1220] hover:text-[#FF6B00] underline underline-offset-4 px-1"
+                      className="text-xs font-bold text-[#0B1220] hover:text-[#FF6B00] underline underline-offset-4 px-1"
                     >
                       Ouvrir cet espace
                     </Link>
@@ -302,7 +294,7 @@ export default function LandingInteractiveDemo({
         </ScrollPerspectiveStage>
       </div>
 
-      {/* Modale Lightbox plein écran */}
+      {/* Lightbox full screen */}
       <AnimatePresence>
         {lightboxOpen && (
           <motion.div
@@ -326,8 +318,8 @@ export default function LandingInteractiveDemo({
             >
               <div className="flex items-center justify-between px-5 py-3.5 bg-[#F9FAFB] border-b border-zinc-200">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <i className={`${current.icon} text-[#FF6B00] text-sm`} />
-                  <span className="font-display font-bold text-sm text-[#0B1220] truncate">
+                  {current.icon}
+                  <span className="font-extrabold text-sm text-[#0B1220] truncate">
                     {current.label} — {current.url}
                   </span>
                 </div>
@@ -337,7 +329,7 @@ export default function LandingInteractiveDemo({
                   aria-label="Fermer l'aperçu agrandi"
                   className="w-8 h-8 rounded-full bg-white hover:bg-zinc-100 border border-zinc-200 text-[#0B1220] flex items-center justify-center transition-colors"
                 >
-                  <i className="fa-solid fa-xmark text-sm" />
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
               <div className="bg-white aspect-[720/411] w-full">
@@ -354,5 +346,3 @@ export default function LandingInteractiveDemo({
     </section>
   );
 }
-
-export { LandingInteractiveDemo };

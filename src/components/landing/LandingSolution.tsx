@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { BusinessSector } from "./LandingHero";
 import { KineticReveal, Tilt3DCard } from "./MotionPrimitives";
+import { QrCode, ArrowRight } from "lucide-react";
 
 interface LandingSolutionProps {
   activeSector: BusinessSector;
@@ -85,7 +86,7 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
     <section id="fonctionnalites" className="py-16 sm:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Colonne Gauche : Switcher 2 onglets + iPhone interactif */}
+          {/* Colonne Gauche */}
           <KineticReveal direction="left" className="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center">
             <div className="inline-flex items-center p-1.5 rounded-2xl bg-[#F5F7FA] border border-zinc-200/80 mb-5">
               {(
@@ -100,7 +101,7 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                     key={t.id}
                     type="button"
                     onClick={() => setTab(t.id)}
-                    className={`relative px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-sub font-bold transition-colors ${
+                    className={`relative px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] ${
                       selected ? "text-white" : "text-[#4B5563] hover:text-[#0B1220]"
                     }`}
                   >
@@ -108,7 +109,7 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                       <motion.span
                         layoutId="solution-iphone-tab"
                         transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-xl bg-[#FF6B00] shadow-sm"
+                        className="absolute inset-0 rounded-xl bg-[#FF6B00]"
                       />
                     )}
                     <span className="relative z-10">{t.label}</span>
@@ -117,16 +118,16 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
               })}
             </div>
 
-            <Tilt3DCard maxTilt={5} glowColor="rgba(255, 107, 0, 0.14)" className="w-full max-w-lg rounded-[30px]">
+            <Tilt3DCard maxTilt={5} glowColor="rgba(255, 107, 0, 0.12)" className="w-full max-w-lg rounded-[30px]">
               <div className="w-full rounded-[30px] bg-[#F5F7FA] border border-zinc-200/70 p-6 sm:p-8 flex justify-center">
                 <div className="w-full max-w-[310px] rounded-[42px] bg-[#0B1220] p-3 shadow-[0_24px_50px_-12px_rgba(11,18,32,0.32)]">
                   <div className="rounded-[32px] bg-white overflow-hidden">
                     <div className="flex items-center justify-between px-5 pt-3 pb-2">
-                      <span className="text-[11px] font-sub font-bold text-[#0B1220]">09:41</span>
+                      <span className="text-[11px] font-bold text-[#0B1220]">09:41</span>
                       <div className="w-20 h-5 rounded-full bg-[#0B1220]" />
                       <div className="flex items-center gap-1 text-[10px] text-[#0B1220]">
-                        <i className="fa-solid fa-signal" />
-                        <i className="fa-solid fa-battery-full" />
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="10" x="5" y="7" rx="1"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
                       </div>
                     </div>
 
@@ -142,15 +143,13 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                             className="space-y-3"
                           >
                             <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
-                              <span className="text-xs font-display font-bold text-[#0B1220]">
-                                {mobileShot.title}
-                              </span>
+                              <span className="text-xs font-extrabold text-[#0B1220]">{mobileShot.title}</span>
                               <button
                                 type="button"
                                 onClick={() => setZoomOpen(true)}
-                                className="text-[10px] font-sub font-bold text-[#FF6B00] hover:underline flex items-center gap-1"
+                                className="text-[10px] font-bold text-[#FF6B00] hover:underline flex items-center gap-1"
                               >
-                                <i className="fa-solid fa-expand text-[9px]" />
+                                <Maximize2 size={10} />
                                 <span>Agrandir</span>
                               </button>
                             </div>
@@ -158,7 +157,7 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                             <button
                               type="button"
                               onClick={() => setZoomOpen(true)}
-                              className="w-full rounded-xl border border-zinc-200 bg-white overflow-hidden shadow-xs block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+                              className="w-full rounded-xl border border-zinc-200 bg-white overflow-hidden block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
                             >
                               <img
                                 src={mobileShot.src}
@@ -171,9 +170,9 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
 
                             <div className="rounded-xl bg-[#F5F7FA] border border-zinc-200/70 p-3 flex items-start gap-2.5">
                               <span className="w-6 h-6 rounded-full bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
-                                <i className="fa-solid fa-check text-[10px]" />
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                               </span>
-                              <p className="text-[11px] font-sub text-[#4B5563] leading-snug">
+                              <p className="text-[11px] text-[#4B5563] leading-snug">
                                 {mobileShot.summary}
                               </p>
                             </div>
@@ -188,10 +187,8 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                             className="space-y-3"
                           >
                             <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
-                              <span className="text-xs font-display font-bold text-[#0B1220]">
-                                Stocks &amp; QR en direct
-                              </span>
-                              <span className="text-[10px] font-mono-data font-bold text-[#059669]">
+                              <span className="text-xs font-extrabold text-[#0B1220]">Stocks & QR en direct</span>
+                              <span className="text-[10px] font-mono font-bold text-[#059669]">
                                 {syncedName ? "Synchronisé" : "1 tap"}
                               </span>
                             </div>
@@ -204,15 +201,13 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                                 >
                                   <div className="min-w-0">
                                     <p
-                                      className={`text-[11px] font-sub font-bold truncate ${
+                                      className={`text-[11px] font-bold truncate ${
                                         it.available ? "text-[#0B1220]" : "text-zinc-400 line-through"
                                       }`}
                                     >
                                       {it.name}
                                     </p>
-                                    <p className="font-mono-data text-[10px] text-[#4B5563]">
-                                      {it.price}
-                                    </p>
+                                    <p className="font-mono text-[10px] text-[#4B5563]">{it.price}</p>
                                   </div>
                                   <button
                                     type="button"
@@ -226,7 +221,7 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                                     <motion.span
                                       layout
                                       transition={{ type: "spring", stiffness: 500, damping: 32 }}
-                                      className="w-4 h-4 rounded-full bg-white shadow-2xs block"
+                                      className="w-4 h-4 rounded-full bg-white block"
                                     />
                                   </button>
                                 </div>
@@ -234,7 +229,7 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                             </div>
 
                             <div className="rounded-xl bg-[#0B1220] p-2.5 flex items-center gap-3 text-white">
-                              <div className="relative w-12 h-12 rounded-lg bg-white/10 p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+                              <div className="relative w-12 h-12 rounded-lg bg-white/10 p-1.5 flex items-center justify-center shrink-0">
                                 <div className="grid grid-cols-5 gap-0.5 w-full h-full">
                                   {[
                                     1, 1, 0, 1, 1,
@@ -254,10 +249,8 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                                 )}
                               </div>
                               <div className="min-w-0">
-                                <p className="font-mono-data text-[11px] font-bold">QR Table &amp; Comptoir</p>
-                                <p className="text-[10px] font-sub text-zinc-300">
-                                  Carte toujours à jour au scan
-                                </p>
+                                <p className="font-mono text-[11px] font-bold">QR Table & Comptoir</p>
+                                <p className="text-[10px] text-zinc-300">Carte toujours à jour au scan</p>
                               </div>
                             </div>
                           </motion.div>
@@ -274,21 +267,21 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
             </Tilt3DCard>
           </KineticReveal>
 
-          {/* Colonne Droite : Copywriting 100% Oresto */}
+          {/* Colonne Droite */}
           <KineticReveal direction="right" className="lg:col-span-6 order-1 lg:order-2 space-y-6">
             <div>
-              <p className="text-xs font-sub font-bold text-[#FF6B00] mb-2">
+              <p className="text-xs font-bold text-[#FF6B00] mb-2 uppercase tracking-wider">
                 Ton back-office en poche
               </p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#0B1220] tracking-[-0.025em] leading-[1.1] mb-4">
+              <h2 className="font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#0B1220] tracking-tight leading-[1.08] mb-4">
                 Pilote tes commandes, tes stocks et tes QR Codes depuis ton smartphone.
               </h2>
-              <p className="text-base text-[#4B5563] font-sub leading-relaxed">
-                Pas besoin d'ordinateur ni de compétence technique : passe un plat ou une taille en rupture en 1 seconde, génère tes QR Codes à imprimer et supervise tous tes points de vente.
+              <p className="text-base text-[#4B5563] leading-relaxed">
+                Pas besoin d&apos;ordinateur ni de compétence technique : passe un plat ou une taille en rupture en 1 seconde, génère tes QR Codes à imprimer et supervise tous tes points de vente.
               </p>
             </div>
 
-            <ul className="space-y-3 text-sm font-sub font-medium text-[#0B1220]">
+            <ul className="space-y-3 text-sm font-medium text-[#0B1220]">
               {[
                 "Vitrine web & QR Codes HD générés dès l'ouverture de ton espace",
                 "Stocks, variantes et tarifs modifiables en direct entre deux clients",
@@ -302,23 +295,21 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
                   transition={{ duration: 0.35, delay: idx * 0.08 }}
                   className="flex items-start gap-3"
                 >
-                  <span className="w-5 h-5 rounded-full bg-[#FFF3E8] text-[#FF6B00] flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
-                    <i className="fa-solid fa-check" />
+                  <span className="w-5 h-5 rounded-full bg-[#FFF3E8] text-[#FF6B00] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </span>
                   <span>{line}</span>
                 </motion.li>
               ))}
             </ul>
 
-            <div>
-              <Link
-                to={`/register?sector=${activeSector}`}
-                className="inline-flex items-center gap-2 text-sm font-sub font-bold text-[#FF6B00] hover:text-[#E05A00] transition-colors group"
-              >
-                <span>Démarrer mes 14 jours gratuits</span>
-                <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
+            <Link
+              to={`/register?sector=${activeSector}`}
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#FF6B00] hover:text-[#E05A00] transition-colors group"
+            >
+              <span>Démarrer mes 14 jours gratuits</span>
+              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+            </Link>
           </KineticReveal>
         </div>
       </div>
@@ -343,16 +334,14 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
               className="w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl"
             >
               <div className="flex items-center justify-between px-5 py-3 bg-[#F9FAFB] border-b border-zinc-200">
-                <span className="font-display font-bold text-sm text-[#0B1220]">
-                  {mobileShot.title}
-                </span>
+                <span className="font-extrabold text-sm text-[#0B1220]">{mobileShot.title}</span>
                 <button
                   type="button"
                   onClick={() => setZoomOpen(false)}
                   aria-label="Fermer l'aperçu"
                   className="w-8 h-8 rounded-full bg-white hover:bg-zinc-100 border border-zinc-200 flex items-center justify-center"
                 >
-                  <i className="fa-solid fa-xmark text-sm" />
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
               <img
@@ -367,5 +356,3 @@ export default function LandingSolution({ activeSector }: LandingSolutionProps) 
     </section>
   );
 }
-
-export { LandingSolution };

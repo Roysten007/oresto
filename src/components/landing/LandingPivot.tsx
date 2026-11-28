@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { KineticReveal } from "./MotionPrimitives";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export default function LandingPivot() {
   const reduced = useReducedMotion();
@@ -20,7 +21,7 @@ export default function LandingPivot() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/10 to-transparent lg:from-transparent"
+              className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent lg:from-transparent"
             />
 
             <div className="relative z-10 p-6 sm:p-10 lg:p-14 w-full">
@@ -31,22 +32,22 @@ export default function LandingPivot() {
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
                 className="bg-white rounded-[24px] p-7 sm:p-9 shadow-xl max-w-md border border-white/80"
               >
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-sub font-bold text-[#FF6B00] mb-3">
-                  <i className="fa-solid fa-link text-[10px]" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#FF6B00] mb-3">
+                  <CheckCircle2 size={14} />
                   <span>Vitrine prête en 5 minutes</span>
                 </span>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B1220] tracking-[-0.02em] leading-[1.15] mb-3.5">
+                <h2 className="font-extrabold text-2xl sm:text-3xl text-[#0B1220] tracking-tight leading-[1.15] mb-3.5">
                   Un seul lien dans ta bio transforme tes visiteurs en clients payants.
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#4B5563] font-sub leading-relaxed mb-6">
-                  Colle ton lien Oresto sur WhatsApp, Instagram ou TikTok : tes clients consultent tes prix à jour, choisissent leurs options et règlent en Mobile Money sans télécharger d'application.
+                <p className="text-sm sm:text-[15px] text-[#4B5563] leading-relaxed mb-6">
+                  Colle ton lien Oresto sur WhatsApp, Instagram ou TikTok : tes clients consultent tes prix à jour, choisissent leurs options et règlent en Mobile Money sans télécharger d&apos;application.
                 </p>
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-2 text-sm font-sub font-bold text-[#FF6B00] hover:text-[#E05A00] transition-colors group/link"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#FF6B00] hover:text-[#E05A00] transition-colors group/link"
                 >
                   <span>Créer ma vitrine en ligne</span>
-                  <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover/link:translate-x-1" />
+                  <ArrowRight size={14} className="transition-transform group-hover/link:translate-x-1" />
                 </Link>
               </motion.div>
             </div>
