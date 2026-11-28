@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { BusinessSector } from "./LandingHero";
 import { KineticReveal, Tilt3DCard } from "./MotionPrimitives";
-import { QrCode, ArrowRight } from "lucide-react";
+import { ArrowRight, Maximize2 } from "lucide-react";
 
 interface LandingSolutionProps {
   activeSector: BusinessSector;
