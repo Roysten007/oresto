@@ -1,12 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
   useReducedMotion,
   useScroll,
-  useSpring,
-  useTransform,
   useMotionValueEvent,
 } from "framer-motion";
 import {
@@ -21,7 +19,6 @@ import {
   Smartphone,
   Zap,
 } from "lucide-react";
-import { Tilt3DCard } from "./MotionPrimitives";
 
 export type BusinessSector = "restaurant" | "ecommerce" | "hotel";
 
@@ -32,7 +29,6 @@ interface LandingHeroProps {
 
 const HERO_SECTORS: {
   id: BusinessSector;
-  step: string;
   label: string;
   headlineLines: string[];
   subtitle: string;
@@ -46,7 +42,6 @@ const HERO_SECTORS: {
 }[] = [
   {
     id: "restaurant",
-    step: "01",
     label: "Restaurants",
     headlineLines: ["Vends tes plats", "sans appel,", "ni commission."],
     subtitle:
@@ -61,7 +56,6 @@ const HERO_SECTORS: {
   },
   {
     id: "ecommerce",
-    step: "02",
     label: "Boutiques",
     headlineLines: ["Ta boutique", "ouverte et encaissée", "24h/24."],
     subtitle:
@@ -76,7 +70,6 @@ const HERO_SECTORS: {
   },
   {
     id: "hotel",
-    step: "03",
     label: "Hôtels",
     headlineLines: ["Remplis tes chambres", "sans céder 20%", "aux plateformes."],
     subtitle:
@@ -109,39 +102,18 @@ const SECTOR_TRUST = {
   ],
 };
 
-const CARD_FLIP_VARIANTS = {
-  enter: (dir: number) => ({
-    opacity: 0,
-    rotateY: dir > 0 ? 68 : -68,
-    scale: 0.92,
-  }),
-  center: {
-    opacity: 1,
-    rotateY: 0,
-    scale: 1,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
-  },
-  exit: (dir: number) => ({
-    opacity: 0,
-    rotateY: dir > 0 ? -68 : 68,
-    scale: 0.92,
-    transition: { duration: 0.32, ease: [0.4, 0, 0.2, 1] as const },
-  }),
-};
-
 export default function LandingHero({ activeSector, onSelectSector }: LandingHeroProps) {
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const activeSectorRef = useRef<BusinessSector>(activeSector);
   const isProgrammaticScrollRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [direction, setDirection] = useState<1 | -1>(1);
 
   useEffect(() => {
     activeSectorRef.current = activeSector;
   }, [activeSector]);
 
-  // Preload all 3 sector photos for flicker-free scroll rotation
+  // Preload all 3 sector photos for flicker-free scroll transitions
   useEffect(() => {
     if (typeof window === "undefined") return;
     HERO_SECTORS.forEach((sec) => {
@@ -163,40 +135,19 @@ export default function LandingHero({ activeSector, onSelectSector }: LandingHer
     offset: ["start start", "end end"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 26,
-    mass: 0.4,
-  });
-
-  const cardRotateY = useTransform(smoothProgress, [0, 0.16, 0.34, 0.5, 0.68, 0.84, 1], [0, -7, 8, 0, -7, 8, 0]);
-  const cardRotateX = useTransform(smoothProgress, [0, 0.34, 0.68, 1], [2, -2, 2, 0]);
-  const cardScale = useTransform(
-    smoothProgress,
-    [0, 0.3, 0.34, 0.38, 0.64, 0.68, 0.72, 1],
-    [1, 0.99, 0.95, 1, 0.99, 0.95, 1, 1]
-  );
-
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (reduced || isProgrammaticScrollRef.current) return;
     const nextSector: BusinessSector =
       latest < 0.34 ? "restaurant" : latest < 0.68 ? "ecommerce" : "hotel";
 
     if (nextSector !== activeSectorRef.current) {
-      const prevIdx = HERO_SECTORS.findIndex((s) => s.id === activeSectorRef.current);
-      const nextIdx = HERO_SECTORS.findIndex((s) => s.id === nextSector);
-      setDirection(nextIdx >= prevIdx ? 1 : -1);
       activeSectorRef.current = nextSector;
       onSelectSector(nextSector);
     }
   });
 
   const handlePillClick = (sectorId: BusinessSector) => {
-    const prevIdx = HERO_SECTORS.findIndex((s) => s.id === activeSectorRef.current);
     const target = HERO_SECTORS.find((s) => s.id === sectorId) ?? HERO_SECTORS[0];
-    const nextIdx = HERO_SECTORS.findIndex((s) => s.id === sectorId);
-
-    setDirection(nextIdx >= prevIdx ? 1 : -1);
     activeSectorRef.current = sectorId;
     onSelectSector(sectorId);
 
@@ -224,15 +175,15 @@ export default function LandingHero({ activeSector, onSelectSector }: LandingHer
       ref={sectionRef}
       className={
         reduced
-          ? "relative bg-white min-h-[calc(100dvh-16px)] flex items-center pt-20 pb-12 sm:pb-16 overflow-hidden"
-          : "relative bg-white h-[260vh] sm:h-[280vh]"
+          ? "relative bg-white min-h-[calc(100dvh-16px)] flex items-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden"
+          : "relative bg-white h-[240vh] sm:h-[260vh]"
       }
     >
       <div
         className={
           reduced
             ? "w-full relative"
-            : "sticky top-0 min-h-[100dvh] flex flex-col justify-center pt-20 pb-6 sm:pb-10 overflow-hidden"
+            : "sticky top-0 min-h-[100dvh] flex items-center pt-24 sm:pt-28 pb-10 sm:pb-14 overflow-hidden"
         }
       >
         {/* Subtle brand glow */}
@@ -248,7 +199,7 @@ export default function LandingHero({ activeSector, onSelectSector }: LandingHer
         )}
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Colonne Gauche */}
             <div className="lg:col-span-6 text-center lg:text-left">
               {/* Sector selector */}
@@ -390,126 +341,70 @@ export default function LandingHero({ activeSector, onSelectSector }: LandingHer
               </div>
             </div>
 
-            {/* Colonne Droite : Rotation 3D au scroll des 3 profils */}
-            <div className="lg:col-span-6" style={{ perspective: 1200 }}>
-              <motion.div
-                style={
-                  reduced
-                    ? undefined
-                    : {
-                        rotateY: cardRotateY,
-                        rotateX: cardRotateX,
-                        scale: cardScale,
-                        transformStyle: "preserve-3d",
+            {/* Colonne Droite : Image droite et nette (sans rotation) */}
+            <div className="lg:col-span-6">
+              <div className="relative rounded-[30px] overflow-hidden bg-[#F5F7FA] shadow-[0_24px_60px_-20px_rgba(11,18,32,0.16)] aspect-[4/4.2] max-h-[420px] sm:max-h-[490px] lg:max-h-[540px] w-full group">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={reduced ? { opacity: 1 } : { opacity: 0.25, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0.2 }}
+                    transition={{ duration: 0.38, ease: "easeOut" }}
+                    className="relative w-full h-full"
+                  >
+                    <img
+                      src={current.photo}
+                      alt={current.alt}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+
+                    {/* Badge activité */}
+                    <motion.div
+                      animate={reduced ? undefined : { y: [0, -3, 0] }}
+                      transition={
+                        reduced
+                          ? undefined
+                          : { duration: 3.8, repeat: Infinity, ease: "easeInOut" }
                       }
-                }
-              >
-                <Tilt3DCard maxTilt={5} glowColor="rgba(255, 107, 0, 0.12)" className="rounded-[30px]">
-                  <div className="relative rounded-[30px] overflow-hidden bg-[#F5F7FA] shadow-[0_24px_60px_-20px_rgba(11,18,32,0.16)] aspect-[4/4.2] max-h-[360px] sm:max-h-[460px] lg:max-h-[520px] w-full group">
-                    <AnimatePresence mode="wait" custom={direction}>
-                      <motion.div
-                        key={current.id}
-                        custom={direction}
-                        variants={reduced ? undefined : CARD_FLIP_VARIANTS}
-                        initial={reduced ? { opacity: 1 } : "enter"}
-                        animate={reduced ? { opacity: 1 } : "center"}
-                        exit={reduced ? { opacity: 0 } : "exit"}
-                        style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
-                        className="relative w-full h-full"
-                      >
-                        <img
-                          src={current.photo}
-                          alt={current.alt}
-                          loading="eager"
-                          decoding="async"
-                          fetchPriority="high"
-                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                        />
+                      className="absolute top-4 right-4 bg-white/95 backdrop-blur-md rounded-full px-3.5 py-1.5 shadow-md border border-white flex items-center gap-2"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse" />
+                      <span className="text-[11px] font-bold text-[#0B1220]">
+                        {current.activityBadge}
+                      </span>
+                    </motion.div>
 
-                        {/* Badge activité */}
-                        <motion.div
-                          animate={reduced ? undefined : { y: [0, -3, 0] }}
-                          transition={
-                            reduced
-                              ? undefined
-                              : { duration: 3.8, repeat: Infinity, ease: "easeInOut" }
-                          }
-                          className="absolute top-4 right-4 bg-white/95 backdrop-blur-md rounded-full px-3.5 py-1.5 shadow-md border border-white flex items-center gap-2"
-                        >
-                          <span className="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse" />
-                          <span className="text-[11px] font-bold text-[#0B1220]">
-                            {current.activityBadge}
-                          </span>
-                        </motion.div>
-
-                        {/* Pillule de paiement */}
-                        <motion.div
-                          animate={reduced ? undefined : { y: [0, -5, 0] }}
-                          transition={
-                            reduced
-                              ? undefined
-                              : { duration: 4.2, repeat: Infinity, ease: "easeInOut" }
-                          }
-                          className="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3 shadow-[0_12px_32px_rgba(11,18,32,0.14)] border border-white flex items-center gap-3"
-                        >
-                          <span className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] flex items-center justify-center shrink-0">
-                            <Check size={14} />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="font-mono font-bold text-sm text-[#0B1220] leading-tight">
-                              {current.receiptAmount}
-                            </p>
-                            <p className="text-xs text-[#4B5563] truncate">
-                              {current.receiptChannel}
-                            </p>
-                          </div>
-                        </motion.div>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                </Tilt3DCard>
-              </motion.div>
+                    {/* Pillule de paiement */}
+                    <motion.div
+                      animate={reduced ? undefined : { y: [0, -5, 0] }}
+                      transition={
+                        reduced
+                          ? undefined
+                          : { duration: 4.2, repeat: Infinity, ease: "easeInOut" }
+                      }
+                      className="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3 shadow-[0_12px_32px_rgba(11,18,32,0.14)] border border-white flex items-center gap-3"
+                    >
+                      <span className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] flex items-center justify-center shrink-0">
+                        <Check size={14} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-mono font-bold text-sm text-[#0B1220] leading-tight">
+                          {current.receiptAmount}
+                        </p>
+                        <p className="text-xs text-[#4B5563] truncate">
+                          {current.receiptChannel}
+                        </p>
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
           </div>
-
-          {/* Barre de progression des 3 profils au scroll */}
-          {!reduced && (
-            <div className="mt-6 lg:mt-8 pt-4 border-t border-zinc-100 flex flex-col gap-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-4 sm:gap-6">
-                  {HERO_SECTORS.map((sec) => {
-                    const isSelected = sec.id === activeSector;
-                    return (
-                      <button
-                        key={`chapter-${sec.id}`}
-                        type="button"
-                        onClick={() => handlePillClick(sec.id)}
-                        className={`text-xs font-semibold transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] rounded-md px-1 py-0.5 ${
-                          isSelected
-                            ? "text-[#FF6B00]"
-                            : "text-[#4B5563] hover:text-[#0B1220]"
-                        }`}
-                      >
-                        <span className="font-mono text-[11px]">{sec.step}</span>
-                        <span>{sec.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-[#4B5563]">
-                  <ArrowDown size={12} className="text-[#FF6B00]" />
-                  <span>Scrollez pour faire tourner les 3 profils</span>
-                </span>
-              </div>
-
-              <div className="h-1 w-full rounded-full bg-[#F5F7FA] overflow-hidden">
-                <motion.div
-                  style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
-                  className="h-full w-full bg-[#FF6B00] rounded-full"
-                />
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

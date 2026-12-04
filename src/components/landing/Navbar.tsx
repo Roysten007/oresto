@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, X, Zap } from "lucide-react";
+import { ArrowRight, Menu, X, Zap } from "lucide-react";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -21,14 +21,14 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-xl border-b border-zinc-200/80 shadow-[0_4px_20px_-12px_rgba(11,18,32,0.08)]"
-          : "bg-white/80 backdrop-blur-md border-b border-transparent"
+          ? "bg-white/95 backdrop-blur-xl border-b border-zinc-200/80 shadow-[0_4px_24px_-12px_rgba(11,18,32,0.08)]"
+          : "bg-white/90 backdrop-blur-md border-b border-zinc-100"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
+        <div className="h-16 sm:h-[72px] flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <Link to="/" className="flex items-center gap-2 group shrink-0">
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="w-9 h-9 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center font-extrabold text-lg shadow-[0_6px_16px_-4px_rgba(255,107,0,0.35)] group-hover:scale-105 transition-transform">
               O
             </div>
@@ -38,26 +38,61 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-[#4B5563]">
-            <a href="#fonctionnalites" className="hover:text-[#0B1220] transition-colors">Solutions</a>
-            <a href="#simulation" className="hover:text-[#0B1220] transition-colors">Simulation</a>
-            <a href="#paiements" className="hover:text-[#0B1220] transition-colors">Paiements</a>
-            <a href="#iza" className="hover:text-[#FF6B00] transition-colors flex items-center gap-1.5 text-[#0B1220] font-bold">
+          <nav
+            aria-label="Navigation principale"
+            className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#F5F7FA]/80 border border-zinc-200/70 text-[13px] font-semibold text-[#4B5563]"
+          >
+            <a
+              href="#fonctionnalites"
+              className="px-3.5 py-1.5 rounded-full hover:bg-white hover:text-[#0B1220] transition-colors"
+            >
+              Solutions
+            </a>
+            <a
+              href="#simulation"
+              className="px-3.5 py-1.5 rounded-full hover:bg-white hover:text-[#0B1220] transition-colors"
+            >
+              Simulation
+            </a>
+            <a
+              href="#paiements"
+              className="px-3.5 py-1.5 rounded-full hover:bg-white hover:text-[#0B1220] transition-colors"
+            >
+              Paiements
+            </a>
+            <a
+              href="#iza"
+              className="px-3.5 py-1.5 rounded-full hover:bg-white hover:text-[#FF6B00] transition-colors flex items-center gap-1.5 text-[#0B1220] font-bold"
+            >
               <Zap size={13} className="text-[#FF6B00]" />
               <span>IZA AI</span>
             </a>
-            <a href="#tarifs" className="hover:text-[#0B1220] transition-colors">Tarifs</a>
-            <Link to="/devenir-prestataire" className="text-[#E05A00] hover:text-[#FF6B00] transition-colors font-bold">
+            <a
+              href="#tarifs"
+              className="px-3.5 py-1.5 rounded-full hover:bg-white hover:text-[#0B1220] transition-colors"
+            >
+              Tarifs
+            </a>
+            <Link
+              to="/devenir-prestataire"
+              className="px-3.5 py-1.5 rounded-full text-[#E05A00] hover:bg-white hover:text-[#FF6B00] transition-colors font-bold"
+            >
               Affiliation
             </Link>
           </nav>
 
           {/* Action Buttons */}
-          <div className="hidden md:flex items-center gap-3 shrink-0">
-            <Link to="/login" className="text-[13px] font-semibold text-[#0B1220] hover:text-[#FF6B00] transition-colors px-3 py-2">
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            <Link
+              to="/login"
+              className="text-[13px] font-semibold text-[#0B1220] hover:text-[#FF6B00] hover:bg-[#F5F7FA] rounded-full transition-colors px-4 py-2"
+            >
               Connexion
             </Link>
-            <motion.div whileHover={reduced ? undefined : { scale: 1.03 }} whileTap={reduced ? undefined : { scale: 0.97 }}>
+            <motion.div
+              whileHover={reduced ? undefined : { scale: 1.03 }}
+              whileTap={reduced ? undefined : { scale: 0.97 }}
+            >
               <Link
                 to="/register"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF6B00] hover:bg-[#E05A00] text-white text-[13px] font-bold shadow-[0_6px_16px_-4px_rgba(255,107,0,0.35)] transition-colors"
@@ -108,16 +143,28 @@ export default function Navbar() {
                   {item.label}
                 </a>
               ))}
-              <Link to="/devenir-prestataire" onClick={() => setMobileMenuOpen(false)} className="py-2.5 text-[#E05A00] font-bold flex items-center gap-2">
+              <Link
+                to="/devenir-prestataire"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2.5 text-[#E05A00] font-bold flex items-center gap-2"
+              >
                 Affiliation (20% récurrents)
               </Link>
             </nav>
 
             <div className="pt-4 mt-4 border-t border-zinc-200 flex flex-col gap-2.5">
-              <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="text-center py-2.5 rounded-full border border-zinc-200 bg-zinc-50 font-bold text-sm">
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-center py-2.5 rounded-full border border-zinc-200 bg-zinc-50 font-bold text-sm"
+              >
                 Connexion
               </Link>
-              <Link to="/register" onClick={() => setMobileMenuOpen(false)} className="text-center py-3 rounded-full bg-[#FF6B00] text-white font-bold text-sm shadow-[0_6px_16px_-4px_rgba(255,107,0,0.35)]">
+              <Link
+                to="/register"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-center py-3 rounded-full bg-[#FF6B00] text-white font-bold text-sm shadow-[0_6px_16px_-4px_rgba(255,107,0,0.35)]"
+              >
                 Démarrer 14 jours gratuits
               </Link>
             </div>
